@@ -84,7 +84,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String deleteConfirmMessage(String mealType, String time) {
-    return '¿Estás seguro/a que quieres eliminar $mealType de la(s) $time?';
+    return '¿Estás seguro/a de que quieres eliminar $mealType de la(s) $time?';
   }
 
   @override
@@ -164,7 +164,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get dinnerReminderBody =>
-      'Hora de la cena. Recuerda registrar tu comida!';
+      'Hora de la cena. ¡Recuerda registrar tu comida!';
 
   @override
   String get testNotificationTitle => 'Notificación de prueba 🚀';
@@ -299,7 +299,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get testNotificationDesc => 'Enviar un mensaje de prueba inmediato';
 
   @override
-  String get testNotificationSent => '¡Notificación de prueba enviado!';
+  String get testNotificationSent => '¡Notificación de prueba enviada!';
 
   @override
   String get medicationTracker => 'Registro de medicamentos';

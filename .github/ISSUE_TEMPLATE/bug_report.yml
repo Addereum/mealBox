@@ -1,0 +1,84 @@
+name: "🐛 Bug Report / Fehlerbericht"
+description: "Melde einen Fehler oder ein unerwartetes Verhalten in MealBox"
+title: "[Bug]: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke, dass du dir die Zeit nimmst, einen Fehler zu melden! ❤️
+        *Thank you for taking the time to report a bug!*
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: "Was ist passiert? / What happened?"
+      description: "Eine verständliche Beschreibung des Fehlers / A clear description of what the bug is."
+      placeholder: "Wenn ich auf ... tippe, stürzt die App ab / zeigt das falsche Datum..."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: "Plattform / Platform"
+      description: "Auf welcher Plattform bzw. welchem System trat das Problem auf?"
+      multiple: true
+      options:
+        - "Android"
+        - "iOS"
+        - "Web"
+        - "Windows"
+        - "macOS"
+        - "Linux"
+    validations:
+      required: true
+
+  - type: input
+    id: version-device
+    attributes:
+      label: "App-Version & Gerätemodell / App version & device"
+      description: "z.B. v1.3.4 auf Google Pixel 7 (Android 14) oder iPhone 13 (iOS 17)"
+      placeholder: "v1.3.4, Samsung Galaxy S22, Android 14"
+    validations:
+      required: false
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Schritte zum Nachvollziehen / Steps to reproduce"
+      description: "Wie können wir den Fehler reproduzieren? / How can we reproduce the behavior?"
+      placeholder: |
+        1. Öffne die App
+        2. Tippe auf den Button '...'
+        3. Wähle '...'
+        4. Fehler tritt auf
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Erwartetes Verhalten / Expected behavior"
+      description: "Was hättest du stattdessen erwartet? / What did you expect to happen instead?"
+      placeholder: "Die Mahlzeit sollte als 'Mittagessen' gespeichert werden."
+    validations:
+      required: false
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: "Screenshots / Aufnahmen (optional)"
+      description: "Bilder oder kurze Bildschirmaufnahmen helfen enorm! / Screenshots or screen recordings."
+      placeholder: "Ziehe Screenshots per Drag & Drop hier hinein..."
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: "Logs & Fehlermeldungen (optional)"
+      description: "Flutter-Logs, Konsolenausgaben oder Absturzberichte"
+      render: shell
+    validations:
+      required: false

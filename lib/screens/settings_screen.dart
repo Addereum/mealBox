@@ -123,29 +123,37 @@ class _SettingsScreenState extends State<SettingsScreen> {
           '${directory.path}/mealbox_backup_${DateTime.now().millisecondsSinceEpoch}.json');
       await file.writeAsString(jsonData);
 
-      // 4. Share/Export
-      await Share.shareXFiles(
+      // 4. Share/Export (nicht blockierend, damit UI nicht hängt)
+      Share.shareXFiles(
         [XFile(file.path)],
         text:
             'MealBox Backup - ${DateFormat('dd.MM.yyyy HH:mm').format(DateTime.now())}',
         subject: 'MealBox Daten Export',
-      );
+      ).catchError((e) {
+        return const ShareResult('', ShareResultStatus.unavailable);
+      });
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(AppLocalizations.of(context)!.exportSuccess),
-          backgroundColor: Colors.teal,
-        ),
-      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.exportSuccess),
+            backgroundColor: Colors.teal,
+          ),
+        );
+      }
     } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(AppLocalizations.of(context)!.exportFailed(e.toString())),
-          backgroundColor: Colors.red,
-        ),
-      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.exportFailed(e.toString())),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
     } finally {
-      setState(() => _isExporting = false);
+      if (mounted) {
+        setState(() => _isExporting = false);
+      }
     }
   }
 
@@ -154,18 +162,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
     try {
       // 1. Pick file
-      final FilePickerResult? result = await FilePicker.platform.pickFiles(
+      final files = await FilePicker.pickFiles(
         type: FileType.custom,
         allowedExtensions: ['json'],
-        allowMultiple: false,
       );
 
-      if (result == null || result.files.isEmpty) {
+      if (files.isEmpty) {
         setState(() => _isImporting = false);
         return;
       }
 
-      final file = File(result.files.first.path!);
+      final file = File(files.first.path!);
       final jsonString = await file.readAsString();
       final importData = jsonDecode(jsonString);
 

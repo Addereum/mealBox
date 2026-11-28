@@ -1,0 +1,50 @@
+name: "✨ Feature-Vorschlag / Feature Request"
+description: "Schlage eine neue Idee, Verbesserung oder Erweiterung für MealBox vor"
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Wir freuen uns sehr über Ideen und Feedback! 💡
+        *We love hearing ideas and suggestions for MealBox!*
+        
+        Bitte beachte unsere Kernphilosophie:
+        - **Druckfrei:** Keine Schuldzuschreibungen, Pflichtaufgaben oder künstliche Streaks.
+        - **Reizarm (Anti-Slop):** Klare, unaufgeregte Benutzeroberfläche ohne Reizüberflutung.
+        - **Barrierefreiheit zuerst:** Einfache Bedienbarkeit auch an Tagen mit geringer exekutiver Energie.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Welches Problem soll gelöst werden? / Is your feature related to a problem?"
+      description: "Beschreibe die Situation oder Herausforderung, vor der du stehst."
+      placeholder: "An Tagen mit wenig Energie fällt es mir schwer..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: "Deine Lösungsidee / Proposed solution"
+      description: "Wie stellst du dir die neue Funktion oder Verbesserung vor?"
+      placeholder: "Ein optionaler Button / eine Einstellung, mit der man..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: neurodiversity-accessibility
+    attributes:
+      label: "Einfluss auf Barrierefreiheit & Reizarmut (optional)"
+      description: "Gibt es Besonderheiten hinsichtlich ADHS/Autismus/Depression oder visueller Ruhe?"
+      placeholder: "z.B. Sollte standardmäßig deaktiviert sein, um das Hauptmenü minimalistisch zu halten..."
+    validations:
+      required: false
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: "Betrachtete Alternativen / Alternatives considered (optional)"
+      description: "Gibt es alternative Ansätze oder Workarounds, die du ausprobiert hast?"
+    validations:
+      required: false
