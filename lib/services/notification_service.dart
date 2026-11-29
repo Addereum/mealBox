@@ -29,20 +29,21 @@ class NotificationService {
       requestAlertPermission: false,
     );
 
-    final InitializationSettings initializationSettings = InitializationSettings(
+    final InitializationSettings initializationSettings =
+        InitializationSettings(
       android: initializationSettingsAndroid,
       iOS: initializationSettingsDarwin,
       macOS: initializationSettingsDarwin,
     );
 
     await flutterLocalNotificationsPlugin.initialize(
-      initializationSettings,
+      settings: initializationSettings,
     );
   }
 
   Future<void> requestPermissions() async {
     if (kIsWeb) return;
-    
+
     try {
       await flutterLocalNotificationsPlugin
           .resolvePlatformSpecificImplementation<
@@ -115,11 +116,11 @@ class NotificationService {
     required int minute,
   }) async {
     await flutterLocalNotificationsPlugin.zonedSchedule(
-      id,
-      title,
-      body,
-      _nextInstanceOfTime(hour, minute),
-      const NotificationDetails(
+      id: id,
+      title: title,
+      body: body,
+      scheduledDate: _nextInstanceOfTime(hour, minute),
+      notificationDetails: const NotificationDetails(
         android: AndroidNotificationDetails(
           AppConstants.notificationChannelReminders,
           'Mahlzeiten Erinnerungen',
@@ -129,16 +130,14 @@ class NotificationService {
         ),
       ),
       androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-      uiLocalNotificationDateInterpretation:
-          UILocalNotificationDateInterpretation.absoluteTime,
       matchDateTimeComponents: DateTimeComponents.time,
     );
   }
 
   timezone.TZDateTime _nextInstanceOfTime(int hour, int minute) {
     final timezone.TZDateTime now = timezone.TZDateTime.now(timezone.local);
-    timezone.TZDateTime scheduledDate =
-        timezone.TZDateTime(timezone.local, now.year, now.month, now.day, hour, minute);
+    timezone.TZDateTime scheduledDate = timezone.TZDateTime(
+        timezone.local, now.year, now.month, now.day, hour, minute);
     if (scheduledDate.isBefore(now)) {
       scheduledDate = scheduledDate.add(const Duration(days: 1));
     }
@@ -148,14 +147,15 @@ class NotificationService {
   Future<void> testNotification(AppLocalizations l10n) async {
     if (kIsWeb) return;
     await flutterLocalNotificationsPlugin.show(
-      99,
-      l10n.testNotificationTitle,
-      l10n.testNotificationBody,
-      const NotificationDetails(
+      id: 99,
+      title: l10n.testNotificationTitle,
+      body: l10n.testNotificationBody,
+      notificationDetails: const NotificationDetails(
         android: AndroidNotificationDetails(
           AppConstants.notificationChannelTest,
           'Test Benachrichtigungen',
-          channelDescription: 'Wird zum Testen der Benachrichtigungen verwendet',
+          channelDescription:
+              'Wird zum Testen der Benachrichtigungen verwendet',
           importance: Importance.high,
           priority: Priority.high,
         ),
@@ -165,7 +165,7 @@ class NotificationService {
 
   Future<void> cancelReminder(int id) async {
     if (kIsWeb) return;
-    await flutterLocalNotificationsPlugin.cancel(id);
+    await flutterLocalNotificationsPlugin.cancel(id: id);
     debugPrint('Abgebrochene Erinnerung mit ID: $id');
   }
 

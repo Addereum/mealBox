@@ -22,7 +22,7 @@ subprojects {
 subprojects {
     plugins.withId("com.android.library") {
         val android = project.extensions.getByType(com.android.build.api.dsl.LibraryExtension::class.java)
-        android.compileSdk = 36
+        android.compileSdk = 37
     }
 }
 
