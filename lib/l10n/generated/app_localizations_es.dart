@@ -302,6 +302,25 @@ class AppLocalizationsEs extends AppLocalizations {
   String get testNotificationSent => '¡Notificación de prueba enviada!';
 
   @override
+  String get reminderTimes => 'Horas de recordatorio';
+
+  @override
+  String get reminderTimesDesc =>
+      '¿Cuándo debe recordarte la app que registres?';
+
+  @override
+  String get breakfastLabel => 'Desayuno';
+
+  @override
+  String get lunchLabel => 'Almuerzo';
+
+  @override
+  String get dinnerLabel => 'Cena';
+
+  @override
+  String get reminderUpdated => '¡Horas de recordatorio actualizadas!';
+
+  @override
   String get medicationTracker => 'Registro de medicamentos';
 
   @override
