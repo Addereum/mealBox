@@ -1,0 +1,42 @@
+name: "🌐 Übersetzung / Translation (i18n)"
+description: "Schlage eine neue Sprache vor oder verbessere bestehende Übersetzungen"
+title: "[i18n]: "
+labels: ["translation", "i18n"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        MealBox nutzt Flutter-Lokalisierung mit `.arb`-Dateien im Ordner `lib/l10n/`.
+        Danke, dass du hilfst, MealBox für mehr Menschen in ihrer Sprache zugänglich zu machen! 🌍
+
+  - type: input
+    id: language
+    attributes:
+      label: "Sprache / Language"
+      description: "Um welche Sprache oder welchen Sprachcode geht es? (z.B. Deutsch / de, Französisch / fr, Spanisch / es)"
+      placeholder: "de / en / fr / ..."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: change-type
+    attributes:
+      label: "Art der Unterstützung / Contribution type"
+      options:
+        - "Neue Sprache hinzufügen (Add new language)"
+        - "Bestehende Übersetzung korrigieren / verbessern (Fix or polish existing strings)"
+        - "Fehlende Übersetzungs-Keys ergänzen (Missing translation keys)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: translation-details
+    attributes:
+      label: "Details & Formulierungsvorschlag / Details & suggestion"
+      description: "Welche Strings sollten geändert oder ergänzt werden?"
+      placeholder: |
+        Schlüssel / Kontext: ...
+        Bisher: ...
+        Vorschlag: ...
+    validations:
+      required: true

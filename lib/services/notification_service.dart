@@ -4,6 +4,7 @@ import 'package:timezone/timezone.dart' as timezone;
 import 'package:flutter/foundation.dart';
 import 'package:mealbox/l10n/generated/app_localizations.dart';
 import '../constants.dart';
+import 'settings_service.dart';
 
 class NotificationService {
   static final NotificationService _instance = NotificationService._internal();
@@ -29,20 +30,21 @@ class NotificationService {
       requestAlertPermission: false,
     );
 
-    final InitializationSettings initializationSettings = InitializationSettings(
+    final InitializationSettings initializationSettings =
+        InitializationSettings(
       android: initializationSettingsAndroid,
       iOS: initializationSettingsDarwin,
       macOS: initializationSettingsDarwin,
     );
 
     await flutterLocalNotificationsPlugin.initialize(
-      initializationSettings,
+      settings: initializationSettings,
     );
   }
 
   Future<void> requestPermissions() async {
     if (kIsWeb) return;
-    
+
     try {
       await flutterLocalNotificationsPlugin
           .resolvePlatformSpecificImplementation<
@@ -79,32 +81,37 @@ class NotificationService {
     if (kIsWeb) return;
     await cancelAllNotifications(); // Clear existing ones first
 
-    // Breakfast Reminder at 9:00 AM
-    await _scheduleDailyReminder(
-      id: 0,
-      title: l10n.breakfastReminderTitle,
-      body: l10n.breakfastReminderBody,
-      hour: 9,
-      minute: 0,
-    );
+    final times = SettingsService.instance.reminderTimes;
+    final entries = [
+      (
+        id: 0,
+        title: l10n.breakfastReminderTitle,
+        body: l10n.breakfastReminderBody,
+        minutes: times[0]
+      ),
+      (
+        id: 1,
+        title: l10n.lunchReminderTitle,
+        body: l10n.lunchReminderBody,
+        minutes: times[1]
+      ),
+      (
+        id: 2,
+        title: l10n.dinnerReminderTitle,
+        body: l10n.dinnerReminderBody,
+        minutes: times[2]
+      ),
+    ];
 
-    // Lunch Reminder at 1:00 PM
-    await _scheduleDailyReminder(
-      id: 1,
-      title: l10n.lunchReminderTitle,
-      body: l10n.lunchReminderBody,
-      hour: 13,
-      minute: 0,
-    );
-
-    // Dinner Reminder at 7:00 PM
-    await _scheduleDailyReminder(
-      id: 2,
-      title: l10n.dinnerReminderTitle,
-      body: l10n.dinnerReminderBody,
-      hour: 19,
-      minute: 0,
-    );
+    for (final entry in entries) {
+      await _scheduleDailyReminder(
+        id: entry.id,
+        title: entry.title,
+        body: entry.body,
+        hour: entry.minutes ~/ 60,
+        minute: entry.minutes % 60,
+      );
+    }
   }
 
   Future<void> _scheduleDailyReminder({
@@ -115,11 +122,11 @@ class NotificationService {
     required int minute,
   }) async {
     await flutterLocalNotificationsPlugin.zonedSchedule(
-      id,
-      title,
-      body,
-      _nextInstanceOfTime(hour, minute),
-      const NotificationDetails(
+      id: id,
+      title: title,
+      body: body,
+      scheduledDate: _nextInstanceOfTime(hour, minute),
+      notificationDetails: const NotificationDetails(
         android: AndroidNotificationDetails(
           AppConstants.notificationChannelReminders,
           'Mahlzeiten Erinnerungen',
@@ -129,16 +136,14 @@ class NotificationService {
         ),
       ),
       androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-      uiLocalNotificationDateInterpretation:
-          UILocalNotificationDateInterpretation.absoluteTime,
       matchDateTimeComponents: DateTimeComponents.time,
     );
   }
 
   timezone.TZDateTime _nextInstanceOfTime(int hour, int minute) {
     final timezone.TZDateTime now = timezone.TZDateTime.now(timezone.local);
-    timezone.TZDateTime scheduledDate =
-        timezone.TZDateTime(timezone.local, now.year, now.month, now.day, hour, minute);
+    timezone.TZDateTime scheduledDate = timezone.TZDateTime(
+        timezone.local, now.year, now.month, now.day, hour, minute);
     if (scheduledDate.isBefore(now)) {
       scheduledDate = scheduledDate.add(const Duration(days: 1));
     }
@@ -148,14 +153,15 @@ class NotificationService {
   Future<void> testNotification(AppLocalizations l10n) async {
     if (kIsWeb) return;
     await flutterLocalNotificationsPlugin.show(
-      99,
-      l10n.testNotificationTitle,
-      l10n.testNotificationBody,
-      const NotificationDetails(
+      id: 99,
+      title: l10n.testNotificationTitle,
+      body: l10n.testNotificationBody,
+      notificationDetails: const NotificationDetails(
         android: AndroidNotificationDetails(
           AppConstants.notificationChannelTest,
           'Test Benachrichtigungen',
-          channelDescription: 'Wird zum Testen der Benachrichtigungen verwendet',
+          channelDescription:
+              'Wird zum Testen der Benachrichtigungen verwendet',
           importance: Importance.high,
           priority: Priority.high,
         ),
@@ -165,7 +171,7 @@ class NotificationService {
 
   Future<void> cancelReminder(int id) async {
     if (kIsWeb) return;
-    await flutterLocalNotificationsPlugin.cancel(id);
+    await flutterLocalNotificationsPlugin.cancel(id: id);
     debugPrint('Abgebrochene Erinnerung mit ID: $id');
   }
 

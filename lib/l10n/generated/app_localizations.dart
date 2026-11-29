@@ -598,6 +598,42 @@ abstract class AppLocalizations {
   /// **'Test-Benachrichtigung gesendet!'**
   String get testNotificationSent;
 
+  /// No description provided for @reminderTimes.
+  ///
+  /// In de, this message translates to:
+  /// **'Erinnerungszeiten'**
+  String get reminderTimes;
+
+  /// No description provided for @reminderTimesDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Wann soll die App dich ans Loggen erinnern?'**
+  String get reminderTimesDesc;
+
+  /// No description provided for @breakfastLabel.
+  ///
+  /// In de, this message translates to:
+  /// **'Frühstück'**
+  String get breakfastLabel;
+
+  /// No description provided for @lunchLabel.
+  ///
+  /// In de, this message translates to:
+  /// **'Mittagessen'**
+  String get lunchLabel;
+
+  /// No description provided for @dinnerLabel.
+  ///
+  /// In de, this message translates to:
+  /// **'Abendessen'**
+  String get dinnerLabel;
+
+  /// No description provided for @reminderUpdated.
+  ///
+  /// In de, this message translates to:
+  /// **'Erinnerungszeiten aktualisiert!'**
+  String get reminderUpdated;
+
   /// No description provided for @medicationTracker.
   ///
   /// In de, this message translates to:

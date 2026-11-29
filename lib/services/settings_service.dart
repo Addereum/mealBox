@@ -11,6 +11,7 @@ class SettingsService with ChangeNotifier {
   static const String _safeFoodsKey = 'safeFoods';
   static const String _mealNamesKey = 'mealNames';
   static const String _trackMedicationsKey = 'trackMedications';
+  static const String _reminderTimesKey = 'reminderTimes';
 
   bool _simpleMode = false;
   bool _notifications = true;
@@ -18,7 +19,14 @@ class SettingsService with ChangeNotifier {
   ThemeMode _themeMode = ThemeMode.light;
   bool _trackMedications = false;
   List<String> _safeFoods = [];
-  List<String> _mealNames = ["Frühstück 🍳", "Mittagessen 🥗", "Abendessen 🍽️", "Snack 🍎"];
+  List<String> _mealNames = [
+    "Frühstück 🍳",
+    "Mittagessen 🥗",
+    "Abendessen 🍽️",
+    "Snack 🍎"
+  ];
+  // Minutes since midnight for breakfast, lunch, dinner reminders
+  List<int> _reminderTimes = [9 * 60, 13 * 60, 19 * 60];
 
   static SettingsService? _instance;
 
@@ -38,6 +46,7 @@ class SettingsService with ChangeNotifier {
   bool get trackMedications => _trackMedications;
   List<String> get safeFoods => _safeFoods;
   List<String> get mealNames => _mealNames;
+  List<int> get reminderTimes => List.unmodifiable(_reminderTimes);
 
   Future<Box> _getBox() async {
     if (!Hive.isBoxOpen(AppConstants.settingsBoxName)) {
@@ -53,13 +62,25 @@ class SettingsService with ChangeNotifier {
     _notifications = box.get(_notificationsKey, defaultValue: true);
     _showStats = box.get(_showStatsKey, defaultValue: true);
     _trackMedications = box.get(_trackMedicationsKey, defaultValue: false);
-    _safeFoods = box.get(_safeFoodsKey, defaultValue: <String>[]).cast<String>();
-    
-    final defaultMeals = ["Frühstück 🍳", "Mittagessen 🥗", "Abendessen 🍽️", "Snack 🍎"];
-    _mealNames = box.get(_mealNamesKey, defaultValue: defaultMeals).cast<String>();
+    _safeFoods =
+        box.get(_safeFoodsKey, defaultValue: <String>[]).cast<String>();
+
+    final defaultMeals = [
+      "Frühstück 🍳",
+      "Mittagessen 🥗",
+      "Abendessen 🍽️",
+      "Snack 🍎"
+    ];
+    _mealNames =
+        box.get(_mealNamesKey, defaultValue: defaultMeals).cast<String>();
 
     final themeStr = box.get(_themeModeKey, defaultValue: 'light') as String;
     _themeMode = themeStr == 'dark' ? ThemeMode.dark : ThemeMode.light;
+
+    final storedTimes = box.get(_reminderTimesKey);
+    if (storedTimes is List && storedTimes.length == 3) {
+      _reminderTimes = storedTimes.map((e) => (e as num).toInt()).toList();
+    }
 
     notifyListeners();
   }
@@ -133,6 +154,16 @@ class SettingsService with ChangeNotifier {
     _mealNames = names;
     final box = await _getBox();
     await box.put(_mealNamesKey, _mealNames);
+    notifyListeners();
+  }
+
+  /// index: 0 = breakfast, 1 = lunch, 2 = dinner.
+  /// [minutes] is minutes since midnight (0..1439).
+  Future<void> setReminderTime(int index, int minutes) async {
+    if (index < 0 || index >= _reminderTimes.length) return;
+    _reminderTimes[index] = minutes.clamp(0, 24 * 60 - 1);
+    final box = await _getBox();
+    await box.put(_reminderTimesKey, _reminderTimes);
     notifyListeners();
   }
 }

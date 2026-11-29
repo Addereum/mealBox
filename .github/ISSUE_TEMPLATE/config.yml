@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "📖 Contributing Guide / Mitmach-Leitfaden"
+    url: "https://github.com/Addereum/mealBox/blob/master/CONTRIBUTING.md"
+    about: "Erfahre mehr über die Philosophie, den PR-Prozess und die lokale Entwicklungsumgebung."
+  - name: "💬 GitHub Discussions / Fragen & Austausch"
+    url: "https://github.com/Addereum/mealBox/discussions"
+    about: "Du hast eine Frage, möchtest dich austauschen oder brauchst Hilfe bei der Einrichtung?"

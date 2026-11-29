@@ -36,7 +36,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool _isExporting = false;
   bool _isImporting = false;
   String _appVersion = '1.0.0';
-  
+
   @override
   void initState() {
     super.initState();
@@ -123,29 +123,38 @@ class _SettingsScreenState extends State<SettingsScreen> {
           '${directory.path}/mealbox_backup_${DateTime.now().millisecondsSinceEpoch}.json');
       await file.writeAsString(jsonData);
 
-      // 4. Share/Export
-      await Share.shareXFiles(
+      // 4. Share/Export (nicht blockierend, damit UI nicht hängt)
+      Share.shareXFiles(
         [XFile(file.path)],
         text:
             'MealBox Backup - ${DateFormat('dd.MM.yyyy HH:mm').format(DateTime.now())}',
         subject: 'MealBox Daten Export',
-      );
+      ).catchError((e) {
+        return const ShareResult('', ShareResultStatus.unavailable);
+      });
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(AppLocalizations.of(context)!.exportSuccess),
-          backgroundColor: Colors.teal,
-        ),
-      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.exportSuccess),
+            backgroundColor: Colors.teal,
+          ),
+        );
+      }
     } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(AppLocalizations.of(context)!.exportFailed(e.toString())),
-          backgroundColor: Colors.red,
-        ),
-      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content:
+                Text(AppLocalizations.of(context)!.exportFailed(e.toString())),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
     } finally {
-      setState(() => _isExporting = false);
+      if (mounted) {
+        setState(() => _isExporting = false);
+      }
     }
   }
 
@@ -154,18 +163,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
     try {
       // 1. Pick file
-      final FilePickerResult? result = await FilePicker.platform.pickFiles(
+      final files = await FilePicker.pickFiles(
         type: FileType.custom,
         allowedExtensions: ['json'],
-        allowMultiple: false,
       );
 
-      if (result == null || result.files.isEmpty) {
+      if (files.isEmpty) {
         setState(() => _isImporting = false);
         return;
       }
 
-      final file = File(result.files.first.path!);
+      final file = File(files.first.path!);
       final jsonString = await file.readAsString();
       final importData = jsonDecode(jsonString);
 
@@ -183,11 +191,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: Text(AppLocalizations.of(context)!.cancel, style: TextStyle(color: Colors.grey)),
+              child: Text(AppLocalizations.of(context)!.cancel,
+                  style: TextStyle(color: Colors.grey)),
             ),
             TextButton(
               onPressed: () => Navigator.pop(context, true),
-              child: Text(AppLocalizations.of(context)!.importBtn, style: TextStyle(color: Colors.red)),
+              child: Text(AppLocalizations.of(context)!.importBtn,
+                  style: TextStyle(color: Colors.red)),
             ),
           ],
         ),
@@ -265,13 +275,53 @@ class _SettingsScreenState extends State<SettingsScreen> {
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(AppLocalizations.of(context)!.importFailed(e.toString())),
+          content:
+              Text(AppLocalizations.of(context)!.importFailed(e.toString())),
           backgroundColor: Colors.red,
           duration: Duration(seconds: 5),
         ),
       );
     } finally {
       setState(() => _isImporting = false);
+    }
+  }
+
+  Widget _reminderTile(int index, String label) {
+    final times = _settingsService.reminderTimes;
+    final time = TimeOfDay(hour: times[index] ~/ 60, minute: times[index] % 60);
+    return ListTile(
+      leading: Icon(Icons.schedule, color: Colors.teal),
+      title: Text(label),
+      subtitle: Text(time.format(context)),
+      trailing: Icon(Icons.edit, size: 16, color: Colors.grey),
+      onTap: () => _pickReminderTime(index, label),
+    );
+  }
+
+  Future<void> _pickReminderTime(int index, String label) async {
+    final times = _settingsService.reminderTimes;
+    final current =
+        TimeOfDay(hour: times[index] ~/ 60, minute: times[index] % 60);
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: current,
+      helpText: label,
+    );
+    if (picked == null) return;
+
+    await _settingsService.setReminderTime(
+        index, picked.hour * 60 + picked.minute);
+    if (_notifications) {
+      await NotificationService()
+          .scheduleMealReminders(AppLocalizations.of(context)!);
+    }
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.reminderUpdated),
+          backgroundColor: Colors.teal,
+        ),
+      );
     }
   }
 
@@ -284,11 +334,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: Text(AppLocalizations.of(context)!.cancel, style: TextStyle(color: Colors.grey)),
+            child: Text(AppLocalizations.of(context)!.cancel,
+                style: TextStyle(color: Colors.grey)),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: Text(AppLocalizations.of(context)!.clearDataBtn, style: TextStyle(color: Colors.red)),
+            child: Text(AppLocalizations.of(context)!.clearDataBtn,
+                style: TextStyle(color: Colors.red)),
           ),
         ],
       ),
@@ -314,7 +366,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
       } catch (e) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(AppLocalizations.of(context)!.clearDataFailed(e.toString())),
+            content: Text(
+                AppLocalizations.of(context)!.clearDataFailed(e.toString())),
             backgroundColor: Colors.red,
             duration: Duration(seconds: 5),
           ),
@@ -369,7 +422,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 await _settingsService.setNotifications(value);
                 if (value) {
                   await NotificationService().requestPermissions();
-                  await NotificationService().scheduleMealReminders(AppLocalizations.of(context)!);
+                  await NotificationService()
+                      .scheduleMealReminders(AppLocalizations.of(context)!);
                 } else {
                   await NotificationService().cancelAllNotifications();
                 }
@@ -378,24 +432,43 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
           ),
 
-          if (_notifications) // Show test button only if notifications are enabled
+          if (_notifications) ...[
+            // Show test button only if notifications are enabled
             ListTile(
               leading: Icon(Icons.notification_add, color: Colors.teal),
               title: Text(AppLocalizations.of(context)!.testNotification),
-              subtitle: Text(AppLocalizations.of(context)!.testNotificationDesc),
+              subtitle:
+                  Text(AppLocalizations.of(context)!.testNotificationDesc),
               trailing: Icon(Icons.arrow_forward_ios, size: 16),
               onTap: () async {
-                await NotificationService().testNotification(AppLocalizations.of(context)!);
+                await NotificationService()
+                    .testNotification(AppLocalizations.of(context)!);
                 if (context.mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text(AppLocalizations.of(context)!.testNotificationSent),
+                      content: Text(
+                          AppLocalizations.of(context)!.testNotificationSent),
                       backgroundColor: Colors.teal,
                     ),
                   );
                 }
               },
             ),
+            Padding(
+              padding: EdgeInsets.fromLTRB(16, 20, 16, 8),
+              child: Text(
+                AppLocalizations.of(context)!.reminderTimes,
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.teal,
+                ),
+              ),
+            ),
+            _reminderTile(0, AppLocalizations.of(context)!.breakfastLabel),
+            _reminderTile(1, AppLocalizations.of(context)!.lunchLabel),
+            _reminderTile(2, AppLocalizations.of(context)!.dinnerLabel),
+          ],
           Divider(),
 
           ListTile(
@@ -446,7 +519,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
               try {
                 await ExportService().exportAsPdf();
               } catch (e) {
-                if(mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Fehler: $e')));
+                if (mounted)
+                  ScaffoldMessenger.of(context)
+                      .showSnackBar(SnackBar(content: Text('Fehler: $e')));
               }
             },
           ),
@@ -459,7 +534,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
               try {
                 await ExportService().exportAsCsv();
               } catch (e) {
-                if(mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Fehler: $e')));
+                if (mounted)
+                  ScaffoldMessenger.of(context)
+                      .showSnackBar(SnackBar(content: Text('Fehler: $e')));
               }
             },
           ),
@@ -499,8 +576,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
           ListTile(
             leading: Icon(Icons.delete_forever, color: Colors.red),
-            title:
-                Text(AppLocalizations.of(context)!.deleteData, style: TextStyle(color: Colors.red)),
+            title: Text(AppLocalizations.of(context)!.deleteData,
+                style: TextStyle(color: Colors.red)),
             subtitle: Text(AppLocalizations.of(context)!.clearDataWarn),
             trailing:
                 Icon(Icons.arrow_forward_ios, size: 16, color: Colors.red),
@@ -531,7 +608,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 context: context,
                 builder: (context) => AlertDialog(
                   title: Text(AppLocalizations.of(context)!.privacy),
-                  content: Text(AppLocalizations.of(context)!.privacyDialogText),
+                  content:
+                      Text(AppLocalizations.of(context)!.privacyDialogText),
                   actions: [
                     TextButton(
                       onPressed: () => Navigator.pop(context),
@@ -561,10 +639,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
             subtitle: Text(AppLocalizations.of(context)!.githubRepoDesc),
             trailing: Icon(Icons.open_in_new, size: 16, color: Colors.grey),
             onTap: () async {
-              if (!await launchUrl(Uri.parse(AppConstants.githubRepoUrl), mode: LaunchMode.externalApplication)) {
+              if (!await launchUrl(Uri.parse(AppConstants.githubRepoUrl),
+                  mode: LaunchMode.externalApplication)) {
                 if (context.mounted)
-                  ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text(AppLocalizations.of(context)!.linkError)));
+                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                      content: Text(AppLocalizations.of(context)!.linkError)));
               }
             },
           ),
@@ -574,10 +653,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
             subtitle: Text(AppLocalizations.of(context)!.devWebsiteDesc),
             trailing: Icon(Icons.open_in_new, size: 16, color: Colors.grey),
             onTap: () async {
-              if (!await launchUrl(Uri.parse(AppConstants.developerWebsiteUrl), mode: LaunchMode.externalApplication)) {
+              if (!await launchUrl(Uri.parse(AppConstants.developerWebsiteUrl),
+                  mode: LaunchMode.externalApplication)) {
                 if (context.mounted)
-                  ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text(AppLocalizations.of(context)!.linkError)));
+                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                      content: Text(AppLocalizations.of(context)!.linkError)));
               }
             },
           ),
@@ -586,7 +666,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ListTile(
             leading: Icon(Icons.info, color: Colors.teal),
             title: Text(AppLocalizations.of(context)!.aboutApp),
-            subtitle: Text('${AppLocalizations.of(context)!.appVersion(_appVersion)} • Open Source'),
+            subtitle: Text(
+                '${AppLocalizations.of(context)!.appVersion(_appVersion)} • Open Source'),
             onTap: () {
               showAboutDialog(
                 context: context,

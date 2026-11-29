@@ -41,10 +41,20 @@ class ExportService {
     final file = File(path);
     await file.writeAsString(csv);
 
-    await Share.shareXFiles(
+    // Nicht blockierend auf das native Share-Sheet warten,
+    // um Hänger auf Android/Emulatoren zu vermeiden:
+    Share.shareXFiles(
       [XFile(path)],
       text: 'Hier ist mein MealBox Tagebuch (CSV-Format).',
-    );
+    ).catchError((e) {
+      return const ShareResult('', ShareResultStatus.unavailable);
+    });
+  }
+
+  String _stripEmojis(String text) {
+    return text
+        .replaceAll(RegExp(r'[\u{10000}-\u{10FFFF}]|[\u{2600}-\u{27BF}]|[\u{FE00}-\u{FE0F}]', unicode: true), '')
+        .trim();
   }
 
   Future<void> exportAsPdf() async {
@@ -61,7 +71,7 @@ class ExportService {
         tableData.add([
           DateFormat('dd.MM.yyyy').format(meal.dateTime),
           meal.timeString,
-          meal.type,
+          _stripEmojis(meal.type),
           meal.energyLevel ?? "-",
           meal.tookMeds == true ? "Ja" : (meal.tookMeds == false ? "Nein" : "-"),
         ]);
@@ -103,9 +113,13 @@ class ExportService {
     final file = File(path);
     await file.writeAsBytes(await pdf.save());
 
-    await Share.shareXFiles(
+    // Nicht blockierend auf das native Share-Sheet warten,
+    // um Hänger auf Android/Emulatoren zu vermeiden:
+    Share.shareXFiles(
       [XFile(path)],
       text: 'Hier ist mein MealBox Tagebuch (PDF-Format).',
-    );
+    ).catchError((e) {
+      return const ShareResult('', ShareResultStatus.unavailable);
+    });
   }
 }
