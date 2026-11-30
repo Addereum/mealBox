@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:hive_flutter/hive_flutter.dart';
+import 'package:hive_ce_flutter/hive_flutter.dart' hide IsolateNameServer;
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:home_widget/home_widget.dart';
 import 'package:flutter/foundation.dart';
@@ -20,7 +20,8 @@ import 'models/meal.dart';
 Future<void> interactiveCallback(Uri? uri) async {
   if (uri?.host == 'log_simple_meal') {
     // 1. Check if the main app (Main Isolate) is still running in the background
-    final SendPort? sendPort = IsolateNameServer.lookupPortByName('home_widget_port');
+    final SendPort? sendPort =
+        IsolateNameServer.lookupPortByName('home_widget_port');
     if (sendPort != null) {
       // App is running! Delegate task to the main app to avoid Hive lock collisions
       sendPort.send('log_simple_meal');
@@ -34,7 +35,7 @@ Future<void> interactiveCallback(Uri? uri) async {
     }
     final mealService = MealService();
     await mealService.init();
-    
+
     await mealService.addMeal('Widget Log 🍱', energyLevel: '🪫 Low');
   }
 }
@@ -42,7 +43,7 @@ Future<void> interactiveCallback(Uri? uri) async {
 void main() async {
   try {
     WidgetsFlutterBinding.ensureInitialized();
-    
+
     // Register widget callback (HomeWidget does not work in web browser)
     if (!kIsWeb) {
       try {
@@ -53,12 +54,12 @@ void main() async {
     }
 
     tz.initializeTimeZones();
-    
+
     await initializeDateFormatting('de_DE', null);
-    
+
     await Hive.initFlutter();
     Hive.registerAdapter(MealAdapter());
-    
+
     final mealService = MealService();
     await mealService.init();
 
@@ -75,7 +76,7 @@ void main() async {
       final l10n = lookupAppLocalizations(systemLocale);
       await notificationService.scheduleMealReminders(l10n);
     }
-    
+
     // Setup background communication (IsolateNameServer)
     final port = ReceivePort();
     IsolateNameServer.removePortNameMapping('home_widget_port');

@@ -8,7 +8,7 @@ part of 'meal.dart';
 
 class MealAdapter extends TypeAdapter<Meal> {
   @override
-  final int typeId = 0;
+  final typeId = 0;
 
   @override
   Meal read(BinaryReader reader) {
@@ -21,7 +21,7 @@ class MealAdapter extends TypeAdapter<Meal> {
       type: fields[1] as String,
       dateTime: fields[2] as DateTime,
       timeString: fields[3] as String,
-      isLoggedLate: fields[4] as bool,
+      isLoggedLate: fields[4] == null ? false : fields[4] as bool,
       energyLevel: fields[5] as String?,
       tookMeds: fields[6] as bool?,
       imagePath: fields[7] as String?,

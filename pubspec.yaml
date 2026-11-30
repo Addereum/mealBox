@@ -40,8 +40,8 @@ dependencies:
   provider: ^6.1.5+1
   
   # Hive für lokale Speicherung
-  hive: ^2.2.3
-  hive_flutter: ^1.1.0
+  hive_ce: ^2.24.0
+  hive_ce_flutter: ^2.6.0
   
   # Intl für Datumsformatierung
   intl: ^0.20.2
@@ -80,7 +80,7 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   
   # Hive-Generator für Type-Adapter (optional, für komplexere Modelle)
-  hive_generator: ^2.0.1
+  hive_ce_generator: ^1.12.1
   build_runner: ^2.4.8
 
 # For information on the generic Dart part of this file, see the

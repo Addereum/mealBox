@@ -1,18 +1,17 @@
 import 'package:flutter/foundation.dart';
-import 'package:hive/hive.dart';
+import 'package:hive_ce/hive.dart';
 import 'package:intl/intl.dart';
 import '../models/meal.dart';
 import '../constants.dart';
 
-class MealService with ChangeNotifier { 
-  
+class MealService with ChangeNotifier {
   static final MealService _instance = MealService._internal();
   factory MealService() => _instance;
   MealService._internal();
-  
+
   Box<dynamic>? _box;
   Box<int>? _waterBox;
-  
+
   Future<void> init() async {
     _box = await Hive.openBox(AppConstants.mealBoxName);
     _waterBox = await Hive.openBox<int>(AppConstants.waterBoxName);
@@ -52,7 +51,7 @@ class MealService with ChangeNotifier {
       print('✅ Hive Daten auf TypeAdapter migriert');
     }
   }
-  
+
   Future<Box> _getBox() async {
     if (_box == null || !_box!.isOpen) {
       _box = await Hive.openBox(AppConstants.mealBoxName);
@@ -60,14 +59,19 @@ class MealService with ChangeNotifier {
     return _box!;
   }
 
-  Future<void> addMeal(String mealType, {DateTime? customTime, String? energyLevel, bool? tookMeds, String? imagePath}) async {
+  Future<void> addMeal(String mealType,
+      {DateTime? customTime,
+      String? energyLevel,
+      bool? tookMeds,
+      String? imagePath}) async {
     final box = await _getBox();
     final now = DateTime.now();
-    
+
     Meal meal;
-    
+
     if (customTime != null) {
-      meal = Meal.loggedLater(mealType, customTime, energyLevel: energyLevel, tookMeds: tookMeds, imagePath: imagePath);
+      meal = Meal.loggedLater(mealType, customTime,
+          energyLevel: energyLevel, tookMeds: tookMeds, imagePath: imagePath);
     } else {
       meal = Meal(
         id: now.millisecondsSinceEpoch.toString(),
@@ -85,7 +89,7 @@ class MealService with ChangeNotifier {
     meals.add(meal); // Uses TypeAdapter instead of toMap()
 
     await box.put(dateKey, meals);
-    
+
     notifyListeners();
     print('✅ Meal added: $mealType at ${meal.timeString}');
   }
@@ -95,38 +99,38 @@ class MealService with ChangeNotifier {
     List<dynamic> meals = box.get(dateKey, defaultValue: []);
     meals.removeWhere((m) => (m as Meal).id == mealId);
     await box.put(dateKey, meals);
-    
+
     notifyListeners();
     print('🗑️ Meal deleted: $mealId');
   }
 
   Future<List<Meal>> getMealsForDate(DateTime date) async {
     final box = await _getBox();
-    final dateKey = '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
+    final dateKey =
+        '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
     final List<dynamic> mealList = box.get(dateKey, defaultValue: []);
-    
+
     return mealList.cast<Meal>().toList();
   }
 
   Future<Map<String, List<Meal>>> getAllMeals() async {
     final box = await _getBox();
     final Map<String, List<Meal>> allMeals = {};
-    
+
     for (final key in box.keys) {
       if (key is String && key.contains('-')) {
         final List<dynamic> mealList = box.get(key, defaultValue: []);
         allMeals[key] = mealList.cast<Meal>().toList();
       }
     }
-    
-    final sortedKeys = allMeals.keys.toList()
-      ..sort((a, b) => b.compareTo(a));
-    
+
+    final sortedKeys = allMeals.keys.toList()..sort((a, b) => b.compareTo(a));
+
     final sortedMap = <String, List<Meal>>{};
     for (final key in sortedKeys) {
       sortedMap[key] = allMeals[key]!;
     }
-    
+
     return sortedMap;
   }
 
@@ -138,11 +142,11 @@ class MealService with ChangeNotifier {
   Future<void> clearAllData() async {
     final box = await _getBox();
     await box.clear();
-    
+
     if (_waterBox != null && _waterBox!.isOpen) {
       await _waterBox!.clear();
     }
-    
+
     notifyListeners();
     print('🔥 All data cleared');
   }
@@ -158,13 +162,15 @@ class MealService with ChangeNotifier {
 
   Future<int> getWaterForDate(DateTime date) async {
     final box = await _getWaterBox();
-    final dateKey = '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
+    final dateKey =
+        '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
     return box.get(dateKey, defaultValue: 0) ?? 0;
   }
 
   Future<void> setWaterForDate(DateTime date, int amount) async {
     final box = await _getWaterBox();
-    final dateKey = '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
+    final dateKey =
+        '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
     // Max 20 glasses to prevent overflow/mistakes, min 0
     final safeAmount = amount < 0 ? 0 : (amount > 20 ? 20 : amount);
     await box.put(dateKey, safeAmount);
@@ -191,11 +197,25 @@ class MealService with ChangeNotifier {
     }
     return allWater;
   }
-  
+
   Future<void> importWaterData(Map<String, dynamic> data) async {
     final box = await _getWaterBox();
     for (final entry in data.entries) {
       await box.put(entry.key, entry.value as int);
+    }
+    notifyListeners();
+  }
+
+  /// Imports meals directly, preserving all fields
+  /// (energyLevel, tookMeds, isLoggedLate, imagePath).
+  Future<void> importMeals(List<Meal> meals) async {
+    final box = await _getBox();
+    final Map<String, List<Meal>> byDate = {};
+    for (final meal in meals) {
+      byDate.putIfAbsent(meal.dateKey, () => []).add(meal);
+    }
+    for (final entry in byDate.entries) {
+      await box.put(entry.key, entry.value);
     }
     notifyListeners();
   }

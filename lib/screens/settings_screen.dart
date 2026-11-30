@@ -101,9 +101,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
       // 2. Convert to JSON
       final exportData = {
         'app': 'MealBox',
-        'version': '1.1',
+        'version': '1.2',
         'exportDate': DateTime.now().toIso8601String(),
         'simpleMode': _simpleMode,
+        'themeMode':
+            _settingsService.themeMode == ThemeMode.dark ? 'dark' : 'light',
+        'notifications': _settingsService.notifications,
+        'showStats': _settingsService.showStats,
+        'trackMedications': _settingsService.trackMedications,
+        'reminderTimes': _settingsService.reminderTimes,
         'safeFoods': _settingsService.safeFoods,
         'mealNames': _settingsService.mealNames,
         'waterData': allWater,
@@ -227,35 +233,57 @@ class _SettingsScreenState extends State<SettingsScreen> {
             Map<String, dynamic>.from(importData['waterData']));
       }
 
-      // Import new data (Meals)
+      // Import new data (Meals) — preserves all fields (energyLevel, tookMeds, ...)
       if (importData['meals'] != null) {
         final List<Meal> importedMeals = [];
+        final Set<String> seenIds = {};
 
         for (final dayData in importData['meals']) {
-          final dateKey = dayData['date'];
           final meals = dayData['meals'] as List;
 
           for (final mealMap in meals) {
             try {
               final meal = Meal.fromMap(Map<String, dynamic>.from(mealMap));
-              importedMeals.add(meal);
+              if (seenIds.add(meal.id)) {
+                importedMeals.add(meal);
+              }
             } catch (e) {
-              print('Fehler beim Parsen einer Mahlzeit: $e');
+              debugPrint('Fehler beim Parsen einer Mahlzeit: $e');
             }
           }
         }
 
-        // Add all imported meals
-        for (final meal in importedMeals) {
-          await mealService.addMeal(meal.type, customTime: meal.dateTime);
-        }
-
-        print('✅ ${importedMeals.length} Mahlzeiten importiert');
+        await mealService.importMeals(importedMeals);
+        debugPrint('✅ ${importedMeals.length} Mahlzeiten importiert');
       }
 
-      // 5. Import settings
+      // Import settings
       if (importData['simpleMode'] != null) {
         await _settingsService.setSimpleMode(importData['simpleMode']);
+      }
+      if (importData['themeMode'] != null) {
+        await _settingsService.setThemeMode(importData['themeMode'] == 'dark'
+            ? ThemeMode.dark
+            : ThemeMode.light);
+      }
+      if (importData['notifications'] != null) {
+        await _settingsService.setNotifications(importData['notifications']);
+      }
+      if (importData['showStats'] != null) {
+        await _settingsService.setShowStats(importData['showStats']);
+      }
+      if (importData['trackMedications'] != null) {
+        await _settingsService
+            .setTrackMedications(importData['trackMedications']);
+      }
+      if (importData['reminderTimes'] is List &&
+          (importData['reminderTimes'] as List).length == 3) {
+        final times = (importData['reminderTimes'] as List)
+            .map((e) => (e as num).toInt())
+            .toList();
+        for (var i = 0; i < 3; i++) {
+          await _settingsService.setReminderTime(i, times[i]);
+        }
       }
 
       ScaffoldMessenger.of(context).showSnackBar(
