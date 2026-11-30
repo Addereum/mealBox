@@ -1,5 +1,5 @@
-import 'package:intl/intl.dart'; 
-import 'package:hive/hive.dart';
+import 'package:intl/intl.dart';
+import 'package:hive_ce/hive.dart';
 
 part 'meal.g.dart';
 
@@ -7,25 +7,25 @@ part 'meal.g.dart';
 class Meal {
   @HiveField(0)
   final String id;
-  
+
   @HiveField(1)
   final String type;
-  
+
   @HiveField(2)
   final DateTime dateTime;
-  
+
   @HiveField(3)
   final String timeString;
-  
+
   @HiveField(4)
   final bool isLoggedLate;
-  
+
   @HiveField(5)
   final String? energyLevel;
-  
+
   @HiveField(6)
   final bool? tookMeds;
-  
+
   @HiveField(7)
   final String? imagePath;
 
@@ -39,7 +39,6 @@ class Meal {
     this.tookMeds,
     this.imagePath,
   });
-
 
   factory Meal.fromMap(Map<String, dynamic> map) {
     return Meal(
@@ -67,10 +66,12 @@ class Meal {
     };
   }
 
-  String get dateKey => '${dateTime.year}-${dateTime.month.toString().padLeft(2, '0')}-${dateTime.day.toString().padLeft(2, '0')}';
-  
+  String get dateKey =>
+      '${dateTime.year}-${dateTime.month.toString().padLeft(2, '0')}-${dateTime.day.toString().padLeft(2, '0')}';
+
   // Factory for retroactively added meals
-  factory Meal.loggedLater(String mealType, DateTime actualTime, {String? energyLevel, bool? tookMeds, String? imagePath}) {
+  factory Meal.loggedLater(String mealType, DateTime actualTime,
+      {String? energyLevel, bool? tookMeds, String? imagePath}) {
     final now = DateTime.now();
     return Meal(
       id: now.millisecondsSinceEpoch.toString(),
