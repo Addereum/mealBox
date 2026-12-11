@@ -123,22 +123,27 @@ class MealListTile extends StatelessWidget {
     if (lower.contains('frühstück') ||
         lower.contains('breakfast') ||
         lower.contains('desayuno') ||
+        lower.contains('petit-déjeuner') ||
         type.contains('🍳')) {
       return Icons.breakfast_dining;
     }
     if (lower.contains('mittag') ||
         lower.contains('lunch') ||
         lower.contains('almuerzo') ||
+        lower.contains('déjeuner') ||
         type.contains('🥗')) {
       return Icons.lunch_dining;
     }
     if (lower.contains('abend') ||
         lower.contains('dinner') ||
         lower.contains('cena') ||
+        lower.contains('dîner') ||
         type.contains('🍽')) {
       return Icons.dinner_dining;
     }
-    if (lower.contains('snack') || type.contains('🍎')) {
+    if (lower.contains('snack') ||
+        lower.contains('collation') ||
+        type.contains('🍎')) {
       return Icons.cookie;
     }
     return Icons.restaurant;
@@ -149,22 +154,27 @@ class MealListTile extends StatelessWidget {
     if (lower.contains('frühstück') ||
         lower.contains('breakfast') ||
         lower.contains('desayuno') ||
+        lower.contains('petit-déjeuner') ||
         type.contains('🍳')) {
       return Colors.orange;
     }
     if (lower.contains('mittag') ||
         lower.contains('lunch') ||
         lower.contains('almuerzo') ||
+        lower.contains('déjeuner') ||
         type.contains('🥗')) {
       return Colors.green;
     }
     if (lower.contains('abend') ||
         lower.contains('dinner') ||
         lower.contains('cena') ||
+        lower.contains('dîner') ||
         type.contains('🍽')) {
       return Colors.blue;
     }
-    if (lower.contains('snack') || type.contains('🍎')) {
+    if (lower.contains('snack') ||
+        lower.contains('collation') ||
+        type.contains('🍎')) {
       return Colors.red;
     }
     return Colors.teal;
