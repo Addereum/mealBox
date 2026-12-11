@@ -69,9 +69,12 @@ void main() async {
     await notificationService.init();
     if (settingsService.notifications) {
       Locale systemLocale = PlatformDispatcher.instance.locale;
-      // Default to English if the system language is not German
-      if (systemLocale.languageCode != 'de') {
+      final supportedCodes =
+          AppLocalizations.supportedLocales.map((l) => l.languageCode);
+      if (!supportedCodes.contains(systemLocale.languageCode)) {
         systemLocale = const Locale('en');
+      } else {
+        systemLocale = Locale(systemLocale.languageCode);
       }
       final l10n = lookupAppLocalizations(systemLocale);
       await notificationService.scheduleMealReminders(l10n);
