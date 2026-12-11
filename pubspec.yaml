@@ -54,7 +54,7 @@ dependencies:
   # UX / UI
   confetti: ^0.8.0
   dynamic_color: ^1.9.0
-  google_fonts: ^6.3.3
+  google_fonts: ^9.0.0
   
   # Info & Links
   url_launcher: ^6.3.3
@@ -64,7 +64,7 @@ dependencies:
   image_picker: ^1.2.4
   
   # Export (PDF & CSV)
-  csv: ^5.1.0
+  csv: ^8.0.0
   pdf: ^3.13.1
   path_provider: ^2.1.6
 
