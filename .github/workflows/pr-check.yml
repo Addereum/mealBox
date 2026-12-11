@@ -1,0 +1,100 @@
+name: PR Quality Check
+
+on:
+  pull_request:
+    branches: [ master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Analyze, Test & l10n Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Check ARB localization key parity
+        run: |
+          python3 - <<'EOF'
+          import glob, json, sys
+
+          with open("lib/l10n/app_en.arb", encoding="utf-8") as f:
+              en = json.load(f)
+          en_keys = {k for k in en if not k.startswith("@")}
+
+          errors = []
+          for path in sorted(glob.glob("lib/l10n/app_*.arb")):
+              with open(path, encoding="utf-8") as f:
+                  data = json.load(f)
+              keys = {k for k in data if not k.startswith("@")}
+              missing = sorted(en_keys - keys)
+              extra = sorted(keys - en_keys)
+              if missing:
+                  errors.append(f"{path}: missing keys {missing}")
+              if extra:
+                  errors.append(f"{path}: extra keys {extra}")
+              print(f"OK {path}: {len(keys)} keys")
+
+          if errors:
+              for e in errors:
+                  print("ERROR:", e)
+              sys.exit(1)
+          EOF
+
+      - name: Check Fastlane metadata limits
+        run: |
+          python3 - <<'EOF'
+          import glob, sys
+
+          errors = []
+          for path in sorted(glob.glob("fastlane/metadata/android/*/changelogs/*.txt")):
+              text = open(path, encoding="utf-8").read()
+              if len(text) > 500:
+                  errors.append(f"{path}: {len(text)} chars (limit 500)")
+          for path in sorted(glob.glob("fastlane/metadata/android/*/full_description.txt")):
+              text = open(path, encoding="utf-8").read()
+              if len(text) > 4000:
+                  errors.append(f"{path}: {len(text)} chars (limit 4000)")
+          for path in sorted(glob.glob("fastlane/metadata/android/*/short_description.txt")):
+              text = open(path, encoding="utf-8").read()
+              if len(text) > 80:
+                  errors.append(f"{path}: {len(text)} chars (limit 80)")
+
+          if errors:
+              for e in errors:
+                  print("ERROR:", e)
+              sys.exit(1)
+          print("All Fastlane metadata limits OK.")
+          EOF
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.1"
+          channel: "stable"
+          cache: true
+
+      - name: Get dependencies
+        run: flutter pub get
+
+      - name: Generate localizations
+        run: flutter gen-l10n
+
+      - name: Analyze Dart code
+        run: flutter analyze --no-fatal-infos
+
+      - name: Run tests
+        run: flutter test
+
+      - name: Verify Android debug build
+        run: flutter build apk --debug
