@@ -1,0 +1,3 @@
+- Individuelle Erinnerungszeiten für Frühstück, Mittagessen und Abendessen in den Einstellungen konfigurierbar.
+- Upgrade auf Flutter 3.50, Gradle 9.7, Kotlin 2.4 und aktuelle Plugins (inkl. flutter_local_notifications 23).
+- Verbesserte Stabilität und Build-Kompatibilität.

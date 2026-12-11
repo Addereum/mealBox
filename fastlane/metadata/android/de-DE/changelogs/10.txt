@@ -1,0 +1,3 @@
+- Dunkelmodus-Variante für das Android-Homescreen-Widget hinzugefügt.
+- App-Codename „Dopamine Donut“ in den Einstellungen ergänzt.
+- Code-Bereinigung, Lokalisierungs-Fixes und allgemeine Stabilitätsverbesserungen.

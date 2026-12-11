@@ -3,11 +3,14 @@ MealBox is a minimalist, low-stimulus meal and hydration tracker specifically de
 Whether in daily life or during stressful periods, MealBox completely avoids calorie counting, complicated macros, or cluttered interfaces. Instead, the app focuses on the essentials: when did you eat what, and how much did you drink?
 
 **Features:**
-- 🛡️ **Safe Foods:** A dedicated vault for familiar foods that always work, reducing decision fatigue.
+- 🛟 **Safe Foods & SOS Mode:** A dedicated list with preset icons for familiar foods that always work, plus an SOS button for zero-energy days.
 - 💧 **Hydration Tracker:** A simple counter for your daily water intake.
-- ⚡ **Energy Levels:** Optional tracking of your energy (High, Mid, Low) during meals.
+- ⚡ **Energy Levels & Medication Tracker:** Optional tracking of your energy (High, Med, Low) and medication intake with each meal.
+- ⏰ **Gentle Reminders:** Customizable reminder times for breakfast, lunch, and dinner.
+- 📄 **Therapy Export:** Export your meal log as PDF or CSV for doctors or therapists.
+- ✨ **Simple Mode & Weekly Stats:** One-button logging for low-energy days alongside a gentle weekly streak overview.
 - 📴 **100% Offline & Local:** Your data belongs to you. There is no cloud, no servers, no registration, and no ads.
-- 📱 **Android Widget:** Quickly log meals directly from your home screen.
-- 💾 **Export & Import:** A complete backup system allows you to securely save your data locally as a JSON file.
+- 📱 **Android Widget & Dark Mode:** Quickly log meals directly from your home screen, including dark mode support.
+- 💾 **Export & Import:** Full local JSON backup and restore for your data.
 
-MealBox is entirely Open Source and respects your privacy.
+MealBox is entirely Open Source (GPL-3.0) and respects your privacy.

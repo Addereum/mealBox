@@ -119,32 +119,54 @@ class MealListTile extends StatelessWidget {
   }
 
   IconData _getMealIcon(String type) {
-    switch (type) {
-      case 'Frühstück':
-        return Icons.breakfast_dining;
-      case 'Mittag':
-        return Icons.lunch_dining;
-      case 'Abend':
-        return Icons.dinner_dining;
-      case 'Snack':
-        return Icons.cookie;
-      default:
-        return Icons.restaurant;
+    final lower = type.toLowerCase();
+    if (lower.contains('frühstück') ||
+        lower.contains('breakfast') ||
+        lower.contains('desayuno') ||
+        type.contains('🍳')) {
+      return Icons.breakfast_dining;
     }
+    if (lower.contains('mittag') ||
+        lower.contains('lunch') ||
+        lower.contains('almuerzo') ||
+        type.contains('🥗')) {
+      return Icons.lunch_dining;
+    }
+    if (lower.contains('abend') ||
+        lower.contains('dinner') ||
+        lower.contains('cena') ||
+        type.contains('🍽')) {
+      return Icons.dinner_dining;
+    }
+    if (lower.contains('snack') || type.contains('🍎')) {
+      return Icons.cookie;
+    }
+    return Icons.restaurant;
   }
 
   Color _getMealColor(String type) {
-    switch (type) {
-      case 'Frühstück':
-        return Colors.orange;
-      case 'Mittag':
-        return Colors.green;
-      case 'Abend':
-        return Colors.blue;
-      case 'Snack':
-        return Colors.red;
-      default:
-        return Colors.teal;
+    final lower = type.toLowerCase();
+    if (lower.contains('frühstück') ||
+        lower.contains('breakfast') ||
+        lower.contains('desayuno') ||
+        type.contains('🍳')) {
+      return Colors.orange;
     }
+    if (lower.contains('mittag') ||
+        lower.contains('lunch') ||
+        lower.contains('almuerzo') ||
+        type.contains('🥗')) {
+      return Colors.green;
+    }
+    if (lower.contains('abend') ||
+        lower.contains('dinner') ||
+        lower.contains('cena') ||
+        type.contains('🍽')) {
+      return Colors.blue;
+    }
+    if (lower.contains('snack') || type.contains('🍎')) {
+      return Colors.red;
+    }
+    return Colors.teal;
   }
 }

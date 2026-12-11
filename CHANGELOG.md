@@ -2,7 +2,36 @@
 
 All notable changes to MealBox will be documented in this file.
 
-## [1.3.0] - Unreleased
+## [Unreleased]
+### 🔧 Improvements
+- Migrated local storage to Hive CE and improved JSON backup format (v1.2).
+- Updated minor and patch dependencies.
+
+---
+
+## [1.4.0] - "Dopamine Donut"
+### ✨ Features & Upgrades
+- **Custom Reminder Times:** Breakfast, lunch, and dinner reminder times can now be customized directly in Settings.
+- **SDK & Plugin Upgrades:** Upgraded to Flutter 3.50, AGP 9.3, Gradle 9.7, Kotlin 2.4, and `flutter_local_notifications` 23.0.4.
+
+---
+
+## [1.3.4]
+### ✨ Features
+- **Spanish Translation:** Added Spanish (`es`) localization.
+- **Safe Food Icons:** Added preset emoji icons when adding Safe Foods.
+
+---
+
+## [1.3.3]
+### ✨ Features & Maintenance
+- **Widget Dark Mode:** Added a dark mode variant for the Android home-screen widget.
+- **Settings & Docs:** Added app codename "Dopamine Donut" in Settings and added `CONTRIBUTING.md` (en/de).
+- **Stability:** Code cleanup, localization fixes, and compile/syntax fixes.
+
+---
+
+## [1.3.0]
 ### ✨ Features & Redesign
 - **Full Localization (i18n):** The app now natively supports English and German. All hardcoded texts have been removed and notifications are translated dynamically.
 - **Anti-Slop Redesign:** Introduced a modern, clean, and low-stimulus design. Standardized squircle shapes, removed harsh drop shadows in favor of subtle borders, and improved color contrast.

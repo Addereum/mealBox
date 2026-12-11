@@ -343,8 +343,10 @@ class _MealDialogState extends State<MealDialog> {
                 mainAxisSpacing: 15,
                 crossAxisSpacing: 15,
                 children: List.generate(4, (index) {
+                  final l10n = AppLocalizations.of(context)!;
+                  final mealNames = _settingsService.getLocalizedMealNames(l10n);
                   final colors = [Colors.orange[100]!, Colors.green[100]!, Colors.blue[100]!, Colors.red[100]!];
-                  final label = _settingsService.mealNames.length > index ? _settingsService.mealNames[index] : AppLocalizations.of(context)!.mealNumber(index + 1);
+                  final label = mealNames.length > index ? mealNames[index] : l10n.mealNumber(index + 1);
                   return _buildMealOption(label, colors[index]);
                 }),
               ),
