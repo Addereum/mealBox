@@ -49,7 +49,7 @@ dependencies:
   # Benachrichtigungen
   flutter_local_notifications: ^23.0.4
   timezone: ^0.11.2
-  home_widget: ^0.9.3
+  home_widget: ^0.10.0
   
   # UX / UI
   confetti: ^0.8.0
