@@ -111,7 +111,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
         'trackMedications': _settingsService.trackMedications,
         'reminderTimes': _settingsService.reminderTimes,
         'safeFoods': _settingsService.safeFoods,
-        'mealNames': _settingsService.mealNames,
+        if (_settingsService.hasCustomMealNames)
+          'mealNames': _settingsService.mealNames,
         'waterData': allWater,
         'meals': allMeals.entries.map((entry) {
           return {
@@ -227,6 +228,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
       if (importData['mealNames'] != null) {
         await _settingsService
             .setMealNames((importData['mealNames'] as List).cast<String>());
+      } else {
+        await _settingsService.resetMealNames();
       }
       if (importData['waterData'] != null) {
         await mealService.importWaterData(

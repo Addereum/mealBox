@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:hive_ce/hive.dart';
+import 'package:mealbox/l10n/generated/app_localizations.dart';
 import '../constants.dart';
 
 class SettingsService with ChangeNotifier {
@@ -19,12 +20,7 @@ class SettingsService with ChangeNotifier {
   ThemeMode _themeMode = ThemeMode.light;
   bool _trackMedications = false;
   List<String> _safeFoods = [];
-  List<String> _mealNames = [
-    "Frühstück 🍳",
-    "Mittagessen 🥗",
-    "Abendessen 🍽️",
-    "Snack 🍎"
-  ];
+  List<String>? _customMealNames;
   // Minutes since midnight for breakfast, lunch, dinner reminders
   List<int> _reminderTimes = [9 * 60, 13 * 60, 19 * 60];
 
@@ -45,8 +41,23 @@ class SettingsService with ChangeNotifier {
   ThemeMode get themeMode => _themeMode;
   bool get trackMedications => _trackMedications;
   List<String> get safeFoods => _safeFoods;
-  List<String> get mealNames => _mealNames;
+  bool get hasCustomMealNames =>
+      _customMealNames != null && _customMealNames!.isNotEmpty;
+  List<String> get mealNames => _customMealNames ?? [];
   List<int> get reminderTimes => List.unmodifiable(_reminderTimes);
+
+  /// Returns custom meal names if configured, otherwise localized defaults.
+  List<String> getLocalizedMealNames(AppLocalizations l10n) {
+    if (hasCustomMealNames) {
+      return _customMealNames!;
+    }
+    return [
+      '${l10n.breakfast} 🍳',
+      '${l10n.lunch} 🥗',
+      '${l10n.dinner} 🍽️',
+      '${l10n.snack} 🍎',
+    ];
+  }
 
   Future<Box> _getBox() async {
     if (!Hive.isBoxOpen(AppConstants.settingsBoxName)) {
@@ -65,14 +76,12 @@ class SettingsService with ChangeNotifier {
     _safeFoods =
         box.get(_safeFoodsKey, defaultValue: <String>[]).cast<String>();
 
-    final defaultMeals = [
-      "Frühstück 🍳",
-      "Mittagessen 🥗",
-      "Abendessen 🍽️",
-      "Snack 🍎"
-    ];
-    _mealNames =
-        box.get(_mealNamesKey, defaultValue: defaultMeals).cast<String>();
+    final storedMealNames = box.get(_mealNamesKey);
+    if (storedMealNames is List && storedMealNames.isNotEmpty) {
+      _customMealNames = storedMealNames.cast<String>();
+    } else {
+      _customMealNames = null;
+    }
 
     final themeStr = box.get(_themeModeKey, defaultValue: 'light') as String;
     _themeMode = themeStr == 'dark' ? ThemeMode.dark : ThemeMode.light;
@@ -151,9 +160,21 @@ class SettingsService with ChangeNotifier {
   }
 
   Future<void> setMealNames(List<String> names) async {
-    _mealNames = names;
     final box = await _getBox();
-    await box.put(_mealNamesKey, _mealNames);
+    if (names.isEmpty) {
+      _customMealNames = null;
+      await box.delete(_mealNamesKey);
+    } else {
+      _customMealNames = List<String>.from(names);
+      await box.put(_mealNamesKey, _customMealNames);
+    }
+    notifyListeners();
+  }
+
+  Future<void> resetMealNames() async {
+    _customMealNames = null;
+    final box = await _getBox();
+    await box.delete(_mealNamesKey);
     notifyListeners();
   }
 
