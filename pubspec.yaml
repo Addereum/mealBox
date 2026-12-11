@@ -53,8 +53,9 @@ dependencies:
   
   # UX / UI
   confetti: ^0.8.0
-  dynamic_color: ^1.9.0
-  google_fonts: ^6.3.3
+  material_ui: ^1.11.1
+  dynamic_color: ^2.1.0
+  google_fonts: ^9.0.0
   
   # Info & Links
   url_launcher: ^6.3.3
