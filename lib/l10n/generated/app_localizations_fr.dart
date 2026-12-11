@@ -42,7 +42,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get safeFoods => 'Aliments sûrs';
 
   @override
-  String get safeFoodsDesc => 'Ajoutez les aliments que vous pouvez toujours manger quand rien d’autre ne fonctionne.';
+  String get safeFoodsDesc =>
+      'Ajoutez les aliments que vous pouvez toujours manger quand rien d’autre ne fonctionne.';
 
   @override
   String get therapyExport => 'Export thérapeutique';
@@ -63,7 +64,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sosTitle => 'SOS 🆘';
 
   @override
-  String get sosMessageFallback => 'Buvez un verre d’eau, mangez une cuillerée de beurre de cacahuète ou croquez une pomme. Juste une bouchée suffit !';
+  String get sosMessageFallback =>
+      'Buvez un verre d’eau, mangez une cuillerée de beurre de cacahuète ou croquez une pomme. Juste une bouchée suffit !';
 
   @override
   String get sosMessagePrefix => 'Plus d’énergie ? Essayez ceci :\n\n';
@@ -116,7 +118,8 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get statsEncouragement => 'Bravo ! Les jours avec 3 repas ou plus, votre énergie est nettement meilleure. 🚀';
+  String get statsEncouragement =>
+      'Bravo ! Les jours avec 3 repas ou plus, votre énergie est nettement meilleure. 🚀';
 
   @override
   String get energyHigh => '⚡ Élevée';
@@ -148,7 +151,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get breakfastReminderTitle => 'C’est l’heure du petit-déjeuner ! 🍳';
 
   @override
-  String get breakfastReminderBody => 'Avez-vous déjà petit-déjeuné ? Enregistrez votre repas.';
+  String get breakfastReminderBody =>
+      'Avez-vous déjà petit-déjeuné ? Enregistrez votre repas.';
 
   @override
   String get lunchReminderTitle => 'C’est l’heure du déjeuner ! 🥗';
@@ -160,16 +164,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get dinnerReminderTitle => 'C’est l’heure du dîner ! 🍽️';
 
   @override
-  String get dinnerReminderBody => 'C’est l’heure du dîner. Pensez à l’enregistrer !';
+  String get dinnerReminderBody =>
+      'C’est l’heure du dîner. Pensez à l’enregistrer !';
 
   @override
   String get testNotificationTitle => 'Notification de test 🚀';
 
   @override
-  String get testNotificationBody => 'Si vous voyez ce message, les notifications fonctionnent !';
+  String get testNotificationBody =>
+      'Si vous voyez ce message, les notifications fonctionnent !';
 
   @override
-  String get noMealsDesc => 'Appuyez sur Ajouter pour commencer à suivre votre journée.';
+  String get noMealsDesc =>
+      'Appuyez sur Ajouter pour commencer à suivre votre journée.';
 
   @override
   String get simpleMode => 'Simple';
@@ -198,10 +205,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reminders => 'Rappels (petit-déjeuner, déjeuner, dîner)';
 
   @override
-  String get simpleModeDesc => 'Mode simple (ignorer les invites d’heure et d’énergie)';
+  String get simpleModeDesc =>
+      'Mode simple (ignorer les invites d’heure et d’énergie)';
 
   @override
-  String get showStats => 'Afficher les statistiques hebdomadaires sur l’écran d’accueil';
+  String get showStats =>
+      'Afficher les statistiques hebdomadaires sur l’écran d’accueil';
 
   @override
   String get addSafeFood => 'Ajouter un aliment sûr';
@@ -216,7 +225,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get deleteData => 'Supprimer toutes les données';
 
   @override
-  String get deleteDataWarning => 'Cela supprime tous vos repas enregistrés. Cette action est irréversible.';
+  String get deleteDataWarning =>
+      'Cela supprime tous vos repas enregistrés. Cette action est irréversible.';
 
   @override
   String get dataDeleted => 'Toutes les données ont été supprimées';
@@ -238,7 +248,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get importDataConfirmTitle => 'Importer les données ?';
 
   @override
-  String get importDataConfirmDesc => 'Cela remplacera TOUS les repas existants.\nVoulez-vous vraiment continuer ?';
+  String get importDataConfirmDesc =>
+      'Cela remplacera TOUS les repas existants.\nVoulez-vous vraiment continuer ?';
 
   @override
   String get importBtn => 'Importer';
@@ -255,7 +266,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get clearDataConfirmTitle => 'Effacer toutes les données ?';
 
   @override
-  String get clearDataConfirmDesc => 'Cette action supprime TOUS les repas enregistrés et est irréversible.\n\nVoulez-vous vraiment continuer ?';
+  String get clearDataConfirmDesc =>
+      'Cette action supprime TOUS les repas enregistrés et est irréversible.\n\nVoulez-vous vraiment continuer ?';
 
   @override
   String get clearDataBtn => 'Effacer';
@@ -275,7 +287,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get renameMeals => 'Renommer les repas';
 
   @override
-  String get renameMealsDesc => 'Personnalisez les noms et les emojis des boutons';
+  String get renameMealsDesc =>
+      'Personnalisez les noms et les emojis des boutons';
 
   @override
   String get remindersDesc => 'Activer des rappels bienveillants';
@@ -293,7 +306,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reminderTimes => 'Heures des rappels';
 
   @override
-  String get reminderTimesDesc => 'Quand l’application doit-elle vous rappeler d’enregistrer un repas ?';
+  String get reminderTimesDesc =>
+      'Quand l’application doit-elle vous rappeler d’enregistrer un repas ?';
 
   @override
   String get breakfastLabel => 'Petit-déjeuner';
@@ -311,10 +325,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get medicationTracker => 'Suivi des médicaments';
 
   @override
-  String get medicationTrackerDesc => 'Demander les médicaments lors de l’enregistrement d’un repas';
+  String get medicationTrackerDesc =>
+      'Demander les médicaments lors de l’enregistrement d’un repas';
 
   @override
-  String get weeklyStatsDesc => 'Afficher l’aperçu de la série sur l’écran d’accueil';
+  String get weeklyStatsDesc =>
+      'Afficher l’aperçu de la série sur l’écran d’accueil';
 
   @override
   String get exportPdfDesc => 'Journal pour le médecin ou le thérapeute';
@@ -353,7 +369,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get privacyDesc => 'Toutes les données sont stockées localement';
 
   @override
-  String get privacyDialogText => 'Toutes les données sont stockées localement sur votre appareil. Aucune information n’est envoyée à un serveur.\n\nLes sauvegardes sont créées uniquement avec votre consentement explicite.';
+  String get privacyDialogText =>
+      'Toutes les données sont stockées localement sur votre appareil. Aucune information n’est envoyée à un serveur.\n\nLes sauvegardes sont créées uniquement avec votre consentement explicite.';
 
   @override
   String get ok => 'OK';
