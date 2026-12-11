@@ -11,7 +11,6 @@ import '../services/meal_service.dart';
 import '../services/export_service.dart';
 import '../services/notification_service.dart';
 import 'package:mealbox/l10n/generated/app_localizations.dart';
-import 'package:timezone/timezone.dart' as tz;
 import 'package:url_launcher/url_launcher.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'meal_names_screen.dart';

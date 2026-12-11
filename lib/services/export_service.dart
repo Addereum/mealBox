@@ -34,12 +34,13 @@ class ExportService {
       }
     }
 
-    String csv = const ListToCsvConverter(fieldDelimiter: ';').convert(rows);
+    final String csvContent =
+        Csv(fieldDelimiter: ';', addBom: true).encode(rows);
 
     final dir = await getTemporaryDirectory();
     final path = '${dir.path}/mealbox_tagebuch.csv';
     final file = File(path);
-    await file.writeAsString(csv);
+    await file.writeAsString(csvContent);
 
     // Nicht blockierend auf das native Share-Sheet warten,
     // um Hänger auf Android/Emulatoren zu vermeiden:
