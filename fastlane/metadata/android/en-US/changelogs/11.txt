@@ -1,0 +1,2 @@
+- Added Spanish translation.
+- Added preset emoji icons for Safe Foods.

@@ -1,0 +1,3 @@
+- Custom reminder times for breakfast, lunch, and dinner can now be configured in Settings.
+- Upgraded to Flutter 3.50, Gradle 9.7, Kotlin 2.4, and updated plugins (including flutter_local_notifications 23).
+- Improved stability and build compatibility.

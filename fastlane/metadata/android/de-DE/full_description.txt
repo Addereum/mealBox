@@ -1,13 +1,16 @@
-MealBox ist ein minimalistisches, reizarmes Mahlzeiten- und Wasser-Tagebuch, das speziell entwickelt wurde, um die kognitive Last beim Tracken von Ernährung zu minimieren. 
+MealBox ist ein minimalistisches, reizarmes Mahlzeiten- und Wasser-Tagebuch, das speziell entwickelt wurde, um die kognitive Last beim Tracken von Ernährung zu minimieren.
 
 Egal ob im Alltag oder in stressigen Phasen: MealBox verzichtet komplett auf Kalorienzählen, komplizierte Makros oder überladene Interfaces. Stattdessen konzentriert sich die App auf das Wesentliche: Wann hast du was gegessen und wie viel hast du getrunken?
 
 **Funktionen:**
-- 🛡️ **Safe Foods:** Ein separater Bereich für vertraute Lebensmittel, die immer gehen, um Entscheidungsmüdigkeit zu verringern.
+- 🛟 **Safe Foods & SOS-Modus:** Ein separater Bereich mit wählbaren Icons für vertraute Lebensmittel, die immer gehen – inklusive SOS-Button für Tage ohne Energie.
 - 💧 **Wasser-Tracker:** Ein einfacher Counter für deine tägliche Hydration.
-- ⚡ **Energie-Level:** Optionales Tracken deiner Energie (High, Mid, Low) zu den Mahlzeiten.
+- ⚡ **Energie-Level & Medikamenten-Tracker:** Optionales Tracken von Energie (High, Med, Low) und Medikamenteneinnahme pro Mahlzeit.
+- ⏰ **Sanfte Erinnerungen:** Individuell einstellbare Erinnerungszeiten für Frühstück, Mittagessen und Abendessen.
+- 📄 **Therapie-Export:** Exportiere dein Tagebuch als PDF oder CSV für Gespräche mit Ärzten oder Therapeuten.
+- ✨ **Simpler Modus & Wochen-Statistik:** Ein-Button-Logging für Tage mit wenig Energie sowie eine motivierende Wochenübersicht.
 - 📴 **100% Offline & Lokal:** Deine Daten gehören dir. Es gibt keine Cloud, keine Server, keine Registrierung und keine Werbung.
-- 📱 **Android Widget:** Schnelles Eintragen von Mahlzeiten direkt vom Homescreen aus.
-- 💾 **Export & Import:** Ein vollständiges Backup-System ermöglicht es dir, deine Daten sicher lokal als JSON abzuspeichern.
+- 📱 **Android Widget & Dunkelmodus:** Schnelles Eintragen direkt vom Homescreen (auch im Dark Mode).
+- 💾 **Export & Import:** Vollständiges lokales JSON-Backup deiner Daten.
 
-MealBox ist komplett Open Source und respektiert deine Privatsphäre.
+MealBox ist komplett Open Source (GPL-3.0) und respektiert deine Privatsphäre.
