@@ -2,10 +2,16 @@
 
 All notable changes to MealBox will be documented in this file.
 
-## [Unreleased]
-### 🔧 Improvements
-- Migrated local storage to Hive CE and improved JSON backup format (v1.2).
-- Updated minor and patch dependencies.
+## [1.5.0] - "Executive Espresso"
+### ✨ Features & Localization
+- **French Translation (`fr`):** Added full French localization (#48).
+- **Localized Default Meal Names & Reminders:** Default meal buttons (`Breakfast`, `Lunch`, `Dinner`, `Snack`), `MealNamesScreen`, meal list icons/colors, and scheduled reminder notifications now follow all supported languages (DE, EN, ES, FR).
+- **Fastlane & Store Assets:** Updated localized screenshots (`de-DE`, `en-US`), store descriptions, and changelogs.
+
+### 🔧 Upgrades & Maintenance
+- **Storage & Backup:** Migrated local storage to Hive CE and improved JSON backup format (v1.2).
+- **Modernization:** Migrated to `material_ui`, upgraded `dynamic_color` 2.1, `google_fonts` 9.0, `csv` 8.1 (with UTF-8 BOM for Excel), `home_widget` 0.10, and AGP Built-in Kotlin.
+- **CI:** Added automated PR quality checks (ARB parity, Fastlane limits, `flutter analyze`, `flutter test`, debug APK build).
 
 ---
 

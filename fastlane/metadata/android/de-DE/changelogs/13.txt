@@ -1,0 +1,5 @@
+- Version „Executive Espresso“ ☕
+- Französische Übersetzung (FR) hinzugefügt.
+- Standard-Mahlzeitennamen, Umbenennen-Screen und Erinnerungen jetzt in allen Sprachen (DE, EN, ES, FR) lokalisiert.
+- Migration auf Hive CE, verbessertes JSON-Backup (v1.2) und Excel-kompatibler CSV-Export mit UTF-8-BOM.
+- Umstellung auf material_ui, AGP Built-in Kotlin sowie aktuelle Plugin-Upgrades (dynamic_color 2, google_fonts 9, csv 8, home_widget 0.10).

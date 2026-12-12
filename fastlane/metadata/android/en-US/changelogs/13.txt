@@ -1,0 +1,5 @@
+- Release "Executive Espresso" ☕
+- Added French translation (FR).
+- Default meal names, rename screen, and meal reminders are now localized across all supported languages (DE, EN, ES, FR).
+- Migrated storage to Hive CE, improved JSON backup (v1.2), and added UTF-8 BOM to CSV export for Excel compatibility.
+- Migrated to material_ui and AGP Built-in Kotlin, plus major plugin upgrades (dynamic_color 2, google_fonts 9, csv 8, home_widget 0.10).

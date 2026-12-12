@@ -1,7 +1,7 @@
 /// Global App Constants
 class AppConstants {
   /// The codename for the current release
-  static const String appCodename = 'Dopamine Donut';
+  static const String appCodename = 'Executive Espresso';
 
   // URLs
   static const String githubRepoUrl = 'https://github.com/Addereum/mealBox';
